@@ -1,0 +1,91 @@
+:root {
+  --bg-color: #1a1a2e;
+  --board-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+  --white-square: rgba(255, 255, 255, 0.8);
+  --black-square: rgba(0, 0, 0, 0.5);
+  --highlight: rgba(255, 215, 0, 0.5);
+  --text-color: #e0e0e0;
+  --font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  background-image: radial-gradient(circle at 50% 50%, #16213e 0%, #1a1a2e 100%);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.game-container {
+  background: var(--board-bg);
+  backdrop-filter: blur(10px);
+  border: var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.chessboard {
+  display: grid;
+  grid-template-columns: repeat(8, 60px);
+  grid-template-rows: repeat(8, 60px);
+  border: var(--glass-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.square {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.square.white {
+  background-color: var(--white-square);
+  color: #000;
+}
+
+.square.black {
+  background-color: var(--black-square);
+  color: #fff;
+}
+
+.square.selected {
+  background-color: var(--highlight) !important;
+}
+
+.status-bar {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.piece {
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.2s;
+}
+
+.piece:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
